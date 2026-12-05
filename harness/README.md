@@ -23,5 +23,3 @@ self-infer-chat -Skill ./harness/review-recorded-run.json -TerminalOnly
 In the recorded local execution, the graph completed all three operations and returned the expected exit-switch verdict. [Execution summary](../evidence/graph-acceptance.json)
 
 For the same owned staging-site QA workflow, copy the request and replace the two observations with your own redacted evidence. Use the same case ID only when the observations refer to the same switch. Supply one gateway assignment and one independent workload observation. Keep raw IP addresses, tokens, activation URLs and private keys out of the graph.
-
-Self-Infer's project site is planned at **selfinfer.com**, starting on GitHub Pages. The current public reference is the [graph-native agent control plane](https://github.com/danielhamelberg/graph-native-agent-control-plane).

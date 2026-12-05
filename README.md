@@ -54,6 +54,4 @@ The [operator guide](OPERATIONS.md) covers country limits, DNS, restart behavior
 
 [The Self-Infer harness graph](harness/README.md) reviews the evidence from the same regional QA scenario. Two independent steps extract the gateway's assignment and the workload's observation. A final step receives those checked results and decides what the evidence supports. Each step has typed inputs and output checks. This read-only graph is optional and Docker handles every gateway operation.
 
-Self-Infer's project site is planned for **selfinfer.com**, with GitHub Pages as the first host. While the site is in preparation, its public control-plane project is available on GitHub. [Graph-native agent control plane](https://github.com/danielhamelberg/graph-native-agent-control-plane)
-
 The image downloads and verifies the unchanged official client. See the [pinned source and package provenance](evidence/provenance.json) and the [upstream client license](MYSTVPN-LICENSE).
