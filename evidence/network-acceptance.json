@@ -1,0 +1,85 @@
+{
+  "scope": "isolated Linux nftables and real WireGuard fixture; not live Mysterium acceptance",
+  "passed": true,
+  "cases": [
+    {
+      "case": "ipv6_fixture_reachable_before_firewall",
+      "passed": true
+    },
+    {
+      "case": "workload_blocked_before_readiness",
+      "passed": true
+    },
+    {
+      "case": "candidate_probe_uses_wireguard",
+      "passed": true
+    },
+    {
+      "case": "real_wireguard_handshake",
+      "passed": true
+    },
+    {
+      "case": "ready_workload_uses_wireguard",
+      "passed": true
+    },
+    {
+      "case": "workload_dns_through_wireguard",
+      "passed": true
+    },
+    {
+      "case": "docker_dns_available_for_control",
+      "passed": true
+    },
+    {
+      "case": "docker_dns_bypass_blocked",
+      "passed": true
+    },
+    {
+      "case": "ipv6_blocked_with_live_listener",
+      "passed": true
+    },
+    {
+      "case": "firewall_blocks_direct_egress_despite_bad_route",
+      "passed": true
+    },
+    {
+      "case": "established_connection_before_block",
+      "passed": true
+    },
+    {
+      "case": "established_connection_blocked_during_rotation",
+      "passed": true
+    },
+    {
+      "case": "dns_blocked_during_rotation",
+      "passed": true
+    },
+    {
+      "case": "short_readiness_lease_initially_active",
+      "passed": true
+    },
+    {
+      "case": "readiness_lease_expires_without_controller",
+      "passed": true
+    },
+    {
+      "case": "expired_lease_blocks_workload",
+      "passed": true
+    },
+    {
+      "case": "process_reinitialization_closes_readiness",
+      "passed": true
+    },
+    {
+      "case": "process_reinitialization_blocks_workload",
+      "passed": true
+    },
+    {
+      "case": "removed_tunnel_cannot_fall_back_direct",
+      "passed": true
+    }
+  ],
+  "generated_at": "2026-12-05T23:02:51.662547+00:00",
+  "tested_image_id": "sha256:c026ceac8dbd79119758ee58ddad1c6e7f1550f1102b1b9659bcf9ec3dfe363c",
+  "tested_firewall_sha256": "69779c9cc5c7c423d618a80157636227190fdf5733a66f3556cff017f2743c87"
+}

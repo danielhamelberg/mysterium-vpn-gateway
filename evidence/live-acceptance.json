@@ -1,0 +1,33 @@
+{
+  "scope": "live Mysterium subscription and separate unprivileged Compose workload",
+  "passed": true,
+  "checks": {
+    "gateway_ready_before_and_after": true,
+    "workload_matches_verified_exit_before": true,
+    "workload_matches_verified_exit_after": true,
+    "exit_ip_changed": true,
+    "gateway_container_unchanged": true
+  },
+  "country_before": "NL",
+  "country_after": "DE",
+  "attempts": [
+    {
+      "country": "NL",
+      "city": "",
+      "result": "unchanged_ip"
+    },
+    {
+      "country": "NL",
+      "city": "",
+      "result": "unchanged_ip"
+    },
+    {
+      "country": "DE",
+      "city": "",
+      "result": "verified"
+    }
+  ],
+  "elapsed_seconds": 9.11,
+  "image_id": "sha256:253e9a56639e1fdb238e2f22d040bd10949af32568ba9dc56e7369a2ffc084ba",
+  "classification_evidence": "residential and country requested/provider-reported; egress and change independently observed"
+}

@@ -1,0 +1,51 @@
+{
+  "release": "0.3.1",
+  "commit": "76d173452a99fd49f897a034124bea1eb5714647",
+  "package_sha256": "ab227bac4ab655f9cdfe9f84d05e113506ac281e1f8bce30f4732766075134e6",
+  "source_inspection": [
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/proxy/connect.go",
+      "sha256": "867afd2f49fcb2cf1de93d015cb6f0c122d8897363007a2daf556dc6a7e94ec5"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/cmd/mystvpn/main.go",
+      "sha256": "05968a416e26d13f4fe837b936e17f2dc195e98c14e0ee4fb5c42dd87889c8da"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/cmd/mystvpn/locations.go",
+      "sha256": "64b48bade5e01c5ab25298245fadc1edc0e4443c75b1ee3768f641bec8d8e4bd"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/wireguard/runner.go",
+      "sha256": "d9ba5089929069c90a6236cf09c95bbc046510c663551f0b9c736a09c2c2d4f5"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/wireguard/config.go",
+      "sha256": "a4eae5e923f99bac73c676bb666f230c01c4143d16ad79e674589571adde7c8b"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/state/session.go",
+      "sha256": "af32f558ca0ff29699c175a9751dc93ecbe20d0c1df091b63114b005bec826b4"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/auth/store.go",
+      "sha256": "21b723b936cd2f8fc5fa694ac8a244d5baee5a1a61f1a52d2b507c285385f9fe"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/mysteriumnetwork/mysteriumvpncli/76d173452a99fd49f897a034124bea1eb5714647/internal/client/client.go",
+      "sha256": "037696abb433b83d679a3baee9b2cf771b9cbe39fef980bf81e6fa1c3e99ce3e"
+    }
+  ],
+  "transformations": [
+    "Official binary unmodified",
+    "Container wrapper sanitizes WireGuard config into ephemeral path",
+    "Client DNS directive replaced by explicit tunnel-routed resolver file",
+    "Controller adds country fallback and independently verified-IP acceptance",
+    "Validated provider IPv4 exclusion lists covering at least 99 percent of IPv4 are normalized to full tunnel; root-only policy rule provides control-server bypass"
+  ],
+  "limitations": [
+    "No binary-to-source reproducible-build comparison",
+    "CLI does not expose Retry-After response headers",
+    "Provider metadata is not independent residential-location attestation"
+  ]
+}

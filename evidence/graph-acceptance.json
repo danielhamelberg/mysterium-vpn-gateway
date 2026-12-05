@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-06",
+  "scope": "Native local Self-Infer graph execution on the bundled redacted receipt summaries",
+  "request": "harness/review-recorded-run.json",
+  "graph": "harness/verified-exit.skill.json",
+  "completed": true,
+  "model_calls": 3,
+  "generated_tokens": 174,
+  "local_model": "qwen3.8-iq4xs-128k",
+  "result": {
+    "action": "Verified exit switch for the recorded run.",
+    "basis": "Both readings jointly support that the gateway accepted the DE assignment after repeating its prior NL exit while the workload confirmed the new assignment with a different public IPv4 address, though the verdict covers network egress only and cannot certify staging-site content or independently identify where the exit is located.",
+    "quote": "The two observed public IPv4 addresses differed."
+  }
+}

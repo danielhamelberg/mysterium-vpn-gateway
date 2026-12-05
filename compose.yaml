@@ -1,0 +1,60 @@
+name: mysterium-vpn-gateway
+services:
+  vpn:
+    image: mysterium-vpn-gateway:0.3.1-local
+    build:
+      context: .
+      target: gateway
+    platform: linux/amd64
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /run:mode=0755
+      - /tmp:mode=1777
+    volumes:
+      - vpn-state:/state
+      - ./resolv.conf:/etc/resolv.conf:ro
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: 1
+      net.ipv6.conf.default.disable_ipv6: 1
+    environment:
+      VPN_COUNTRY: ${VPN_COUNTRY:-NL}
+      VPN_CITY: ${VPN_CITY:-}
+      VPN_FALLBACK_COUNTRIES: ${VPN_FALLBACK_COUNTRIES:-NL,DE,BE}
+      VPN_ALLOW_OTHER_COUNTRIES: ${VPN_ALLOW_OTHER_COUNTRIES:-true}
+      VPN_HEALTH_INTERVAL: ${VPN_HEALTH_INTERVAL:-30}
+      VPN_ROTATION_INTERVAL: ${VPN_ROTATION_INTERVAL:-0}
+    restart: unless-stopped
+    stop_grace_period: 5s
+  workload:
+    image: mysterium-vpn-gateway:0.3.1-local
+    platform: linux/amd64
+    network_mode: service:vpn
+    depends_on:
+      vpn:
+        condition: service_healthy
+        restart: true
+    user: '10000:10000'
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    volumes:
+      - ./resolv.conf:/etc/resolv.conf:ro
+    entrypoint: ['python3', '-u', '-c']
+    command:
+      - |
+        import time, urllib.request
+        while True:
+            try:
+                with urllib.request.urlopen('https://api.ipify.org', timeout=10) as response:
+                    print('exit_ip=' + response.read(64).decode().strip(), flush=True)
+            except Exception:
+                print('traffic_blocked_or_unavailable', flush=True)
+            time.sleep(30)
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+volumes:
+  vpn-state:

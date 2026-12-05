@@ -1,0 +1,30 @@
+{
+  "scope": "live explicit disconnect, gateway restart and coordinated workload recreation",
+  "passed": true,
+  "checks": {
+    "explicit_disconnect_disables_recovery": true,
+    "workload_blocked_after_disconnect": true,
+    "restart_preserves_stopped_intent": true,
+    "restart_preserves_verified_baseline": true,
+    "resume_requires_different_ip": true,
+    "recreated_workload_uses_verified_tunnel": true
+  },
+  "country_after": "DE",
+  "attempts": [
+    {
+      "country": "NL",
+      "city": "",
+      "result": "unchanged_ip"
+    },
+    {
+      "country": "NL",
+      "city": "",
+      "result": "unchanged_ip"
+    },
+    {
+      "country": "DE",
+      "city": "",
+      "result": "verified"
+    }
+  ]
+}

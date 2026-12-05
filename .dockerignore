@@ -1,0 +1,7 @@
+*
+!gateway/
+!gateway/**
+!tests/
+!tests/**
+!Dockerfile
+!packages.lock

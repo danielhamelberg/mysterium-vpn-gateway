@@ -1,0 +1,5 @@
+* text=auto
+Dockerfile text eol=lf
+gateway/wg-quick text eol=lf
+gateway/*.py text eol=lf
+resolv.conf text eol=lf

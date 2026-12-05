@@ -1,0 +1,25 @@
+{
+  "schema": "self-infer.skill-run/v1",
+  "skill": "verified-exit.skill.json",
+  "generation_budget": 1408,
+  "parallelism": 2,
+  "inputs": {
+    "intent": {
+      "case_id": "recorded-rotation",
+      "rule": "Use the first action when the IDs match, the gateway accepted DE after repeating its prior exit in NL, and a separate workload request matched the new assignment and differed from the prior IP. Use the second action for a same-case conflict such as a country or exit mismatch. Use the third for missing evidence or unrelated IDs. The verdict covers network egress only. It cannot certify staging-site content or independently identify where the exit is located.",
+      "actions": [
+        "Verified exit switch for the recorded run.",
+        "Conflicting rotation evidence.",
+        "Insufficient evidence to verify the switch."
+      ]
+    },
+    "gateway": {
+      "case_id": "recorded-rotation",
+      "observation": "Two NL attempts returned the previous exit. The controller accepted the DE assignment."
+    },
+    "workload": {
+      "case_id": "recorded-rotation",
+      "observation": "The workload matched the gateway assignment before and after the switch. The two observed public IPv4 addresses differed."
+    }
+  }
+}
